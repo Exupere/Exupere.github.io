@@ -2,7 +2,7 @@
 """Génère le site statique (FR à la racine, EN dans /en/). Lancer : python3 build.py"""
 import os, html
 
-V = "20261215c"
+V = "20261215d"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 
@@ -189,7 +189,7 @@ def navbar(lang, r, slug, home):
   </nav>
   <div class="nav__right">
     <div class="nav__lang"><a href="{fr_href}" hreflang="fr"{fr_cls}>FR</a><span>/</span><a href="{en_href}" hreflang="en"{en_cls}>EN</a></div>
-    {btn(t['cv'], r + CV, 'outline', ' download')}
+    {btn(t['cv'], r + CV + "?v=" + V, 'outline', ' download')}
     {btn(t['contact_btn'], '#contact', 'primary', ' data-to-contact')}
   </div>
 </header>
@@ -305,7 +305,7 @@ def page_home(lang):
   <section class="about" id="a-propos">
     <div class="about__top">
       <div class="about__head"><p class="eyebrow" data-reveal>{t['about_eb']}</p><h2 class="display" data-split>{E(t['about_t'])}</h2></div>
-      <div class="about__body"><p data-reveal>{E(t['about_p'])}</p><div class="about__btns" data-reveal>{btn(t['cv'], r + CV, 'outline', ' download')}{btn(t['cta'], '#contact', 'primary', ' data-to-contact')}</div></div>
+      <div class="about__body"><p data-reveal>{E(t['about_p'])}</p><div class="about__btns" data-reveal>{btn(t['cv'], r + CV + "?v=" + V, 'outline', ' download')}{btn(t['cta'], '#contact', 'primary', ' data-to-contact')}</div></div>
     </div>
     <div class="about__cols">{cols}</div>
   </section>
