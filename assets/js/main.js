@@ -172,11 +172,12 @@
       const i = Math.min(n - 1, Math.round(p * (n - 1)));
       if (count) count.textContent = `${pad(i + 1)} / ${pad(n)}`;
       if (bar) bar.style.transform = `scaleX(${(i + 1) / n})`;
-      const mid = innerWidth / 2;
+      // la carte active (la plus proche de la marge gauche) reste à 100 % ; les suivantes sont légèrement atténuées
+      const left = parseFloat(getComputedStyle(track).paddingLeft) || 0;
       cards.forEach(c => {
         const r = c.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - mid) / r.width;
-        c.style.opacity = Math.max(0.35, 1 - d * 0.75).toFixed(3);
+        const d = Math.abs(r.left - left) / r.width;
+        c.style.opacity = Math.max(0.55, 1 - d * 0.45).toFixed(3);
       });
     };
     const build = () => {
