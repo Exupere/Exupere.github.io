@@ -2,6 +2,7 @@
 """Génère le site statique (FR à la racine, EN dans /en/). Lancer : python3 build.py"""
 import os, html
 
+V = "20261215b"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 
@@ -165,7 +166,7 @@ def head(lang, r, title, desc):
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{r}assets/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/css/style.css">
+<link rel="stylesheet" href="{r}assets/css/style.css?v={V}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 """
@@ -242,14 +243,14 @@ def scripts(r, page):
 <script src="{r}assets/js/vendor/gsap.min.js"></script>
 <script src="{r}assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="{r}assets/js/vendor/lenis.min.js"></script>
-<script src="{r}assets/js/main.js"></script>
+<script src="{r}assets/js/main.js?v={V}"></script>
 </body>
 </html>
 """
 
 def img(r, name, alt, cls="", eager=False):
     load = "eager" if eager else "lazy"
-    return f'<img src="{r}assets/img/{name}.jpg" alt="{E(alt)}" loading="{load}" decoding="async" class="{cls}">'
+    return f'<img src="{r}assets/img/{name}.jpg?v={V}" alt="{E(alt)}" loading="{load}" decoding="async" class="{cls}">'
 
 def card(lang, r, p, i, small=False):
     t = T[lang]; d = p[lang]
@@ -314,7 +315,7 @@ def page_home(lang):
 
 def media_video(r, t, key, bg, kind="video"):
     ctrl = f'<button class="vctrl" type="button" data-on="{E(t["snd_on"])}" data-off="{E(t["snd_off"])}"><span class="vctrl__ico" aria-hidden="true"></span><span class="vctrl__lbl">{E(t["snd_on"])}</span></button>'
-    v = f'<video src="{r}assets/video/{key}.mp4" poster="{r}assets/video/{key}.jpg" muted loop playsinline preload="metadata" data-autoplay></video>'
+    v = f'<video src="{r}assets/video/{key}.mp4?v={V}" poster="{r}assets/video/{key}.jpg?v={V}" muted loop playsinline preload="metadata" data-autoplay></video>'
     if kind == "phone":
         return f'<div class="vbox vbox--phone" style="--bg:{bg}" data-reveal-media><div class="phone">{v}</div>{ctrl}</div>'
     return f'<div class="vbox" style="--bg:{bg}" data-reveal-media>{v}{ctrl}</div>'
