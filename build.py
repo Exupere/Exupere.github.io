@@ -7,8 +7,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 
 EMAIL = "exuperehounkpe@gmail.com"
-PHONE = "+1 (481) 688-3102"
-PHONE_TEL = "+14816883102"
+PHONE = "+1 (581) 688-3102"
+PHONE_TEL = "+15816883102"
 SOCIAL = {  # remplace les # par tes vrais liens
     "linkedin": "https://www.linkedin.com/in/axel-hounkpe-281551237/",
     "behance": "https://www.behance.net/sdjrohounkpe",
