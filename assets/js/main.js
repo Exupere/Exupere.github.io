@@ -9,6 +9,22 @@
 
   if (!hasGSAP || reduce) { html.classList.remove("js"); }
 
+  /* ---------- boutons : petites étoiles ---------- */
+  document.querySelectorAll(".btn--primary").forEach(b => {
+    const box = b.querySelector(".btn__dots"); if (!box) return;
+    const shine = document.createElement("span"); shine.className = "btn__shine"; b.appendChild(shine);
+    const n = Math.max(7, Math.round(b.offsetWidth / 18));
+    for (let i = 0; i < n; i++) {
+      const st = document.createElement("i");
+      const big = Math.random() < 0.4;
+      st.className = "star" + (big ? "" : " star--dot");
+      const r = (a, z) => a + Math.random() * (z - a);
+      st.style.cssText = `--x:${r(4, 94)}%;--y:${r(10, 82)}%;--s:${big ? r(5, 8) : r(1.5, 2.6)}px;--o:${r(.6, 1)};` +
+        `--d:${r(1.6, 3.4)}s;--dd:${r(5, 9)}s;--delay:-${r(0, 4)}s;--dx:${r(-14, 14)}px;--dy:${r(-6, 6)}px`;
+      box.appendChild(st);
+    }
+  });
+
   /* ---------- défilement fluide ---------- */
   let lenis = null;
   if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
