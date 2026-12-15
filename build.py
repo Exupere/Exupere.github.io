@@ -2,7 +2,7 @@
 """Génère le site statique (FR à la racine, EN dans /en/). Lancer : python3 build.py"""
 import os, html
 
-V = "20261215d"
+V = "20261215e"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
 
