@@ -116,36 +116,31 @@
     setTimeout(() => ScrollTrigger.refresh(), 600);
   }
 
-  /* ---------- hero : une image qui suit le curseur (façon Nalu) ---------- */
+  /* ---------- hero : une image posée sous le curseur (façon Nalu) ---------- */
   const hero = $(".hero[data-trail]");
   if (hero && fine && hasGSAP && !reduce) {
     const srcs = hero.dataset.trail.split(",");
     srcs.forEach(s => { const i = new Image(); i.src = s; });
-    let k = 0, cur = null, px = 0, py = 0, tx = 0, ty = 0, travelled = 0, lx = null, ly = null, idle;
-    const spawn = () => {
-      if (cur) { const old = cur; gsap.to(old.el, { opacity: 0, scale: 0.92, duration: 0.45, ease: "power2.out", onComplete: () => old.el.remove() }); }
-      const el = document.createElement("img");
-      el.src = srcs[k++ % srcs.length]; el.className = "trail"; el.alt = "";
-      hero.appendChild(el);
-      cur = { el, x: tx, y: ty };
-      gsap.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" });
-    };
-    const hide = () => { if (!cur) return; const old = cur; cur = null; gsap.to(old.el, { opacity: 0, duration: 0.6, onComplete: () => old.el.remove() }); };
+    let k = 0, last = null, lx = -9999, ly = -9999;
     hero.addEventListener("mousemove", e => {
       const r = hero.getBoundingClientRect();
-      tx = e.clientX - r.left; ty = e.clientY - r.top;
-      if (lx !== null) travelled += Math.hypot(tx - lx, ty - ly);
-      lx = tx; ly = ty;
-      if (!cur || travelled > 260) { travelled = 0; spawn(); }
-      clearTimeout(idle); idle = setTimeout(hide, 900);
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const el = document.createElement("img");
+      el.className = "trail"; el.alt = "";
+      hero.appendChild(el);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      // une nouvelle image seulement quand on s'est éloigné d'une largeur d'image : pas de chevauchement
+      if (Math.hypot(x - lx, y - ly) < w * 1.05) { el.remove(); return; }
+      el.src = srcs[k++ % srcs.length];
+      lx = x; ly = y;
+      el.style.left = (x - w / 2) + "px"; el.style.top = (y - h / 2) + "px";
+      if (last) { const old = last; gsap.to(old, { opacity: 0, duration: 0.35, ease: "power1.out", overwrite: true, onComplete: () => old.remove() }); }
+      last = el;
+      gsap.timeline({ onComplete: () => { el.remove(); if (last === el) last = null; } })
+        .fromTo(el, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" })
+        .to(el, { opacity: 0, duration: 0.5, ease: "power1.in" }, 0.75);
     });
-    hero.addEventListener("mouseleave", () => { clearTimeout(idle); hide(); lx = null; });
-    gsap.ticker.add(() => {
-      if (!cur) return;
-      cur.x += (tx - cur.x) * 0.12; cur.y += (ty - cur.y) * 0.12;
-      const w = cur.el.offsetWidth, h = cur.el.offsetHeight;
-      cur.el.style.left = (cur.x - w / 2) + "px"; cur.el.style.top = (cur.y - h / 2) + "px";
-    });
+    hero.addEventListener("mouseleave", () => { lx = ly = -9999; });
   }
 
   /* ---------- projets : défilement horizontal épinglé + filtres ---------- */
