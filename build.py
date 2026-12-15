@@ -9,9 +9,8 @@ EMAIL = "exuperehounkpe@gmail.com"
 PHONE = "+1 (481) 688-3102"
 PHONE_TEL = "+14816883102"
 SOCIAL = {  # remplace les # par tes vrais liens
-    "linkedin": "#",
-    "behance": "#",
-    "instagram": "#",
+    "linkedin": "https://www.linkedin.com/in/axel-hounkpe-281551237/",
+    "behance": "https://www.behance.net/sdjrohounkpe",
 }
 CV = "assets/cv/CV_Axel_Hounkpe.pdf"
 
@@ -207,7 +206,7 @@ ICONS = {
 def footer(lang, r):
     t = T[lang]
     chips = "".join(f'<button type="button" class="chip{" is-on" if i == 0 else ""}" aria-pressed="{"true" if i == 0 else "false"}">{E(c)}</button>' for i, c in enumerate(t["chips"]))
-    soc = "".join(f'<a class="ico" href="{SOCIAL[k]}" target="_blank" rel="noopener" aria-label="{k.title()}">{ICONS[k]}</a>' for k in ["linkedin", "behance", "instagram"])
+    soc = "".join(f'<a class="ico" href="{SOCIAL[k]}" target="_blank" rel="noopener" aria-label="{k.title()}">{ICONS[k]}</a>' for k in ["linkedin", "behance"])
     return f"""<footer class="foot" id="contact">
   <div class="foot__grid">
     <div class="foot__left">
