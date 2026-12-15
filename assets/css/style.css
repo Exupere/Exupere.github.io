@@ -88,7 +88,7 @@ ul{padding:0;list-style:none}
 .hero__scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;color:var(--gris);z-index:3}
 .hero__scroll::after{content:"";display:block;width:1px;height:28px;margin:10px auto 0;background:var(--gris);animation:drip 2s var(--ease) infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.trail{position:absolute;z-index:1;width:clamp(140px,15vw,230px);aspect-ratio:4/3;border-radius:12px;object-fit:cover;pointer-events:none;box-shadow:0 18px 40px rgba(11,11,11,.18);will-change:transform,opacity}
+.trail{position:absolute;left:0;top:0;z-index:1;width:clamp(110px,9vw,150px);aspect-ratio:4/5;border-radius:4px;object-fit:cover;pointer-events:none;box-shadow:0 18px 40px rgba(11,11,11,.18);will-change:transform,opacity}
 
 /* ---------- projets (défilement horizontal) ---------- */
 .work{position:relative}
@@ -119,8 +119,9 @@ ul{padding:0;list-style:none}
 .about{padding:clamp(90px,11vw,160px) var(--pad) clamp(80px,9vw,130px)}
 .about__top{display:grid;grid-template-columns:repeat(20,1fr);column-gap:var(--gut);align-items:start}
 .about__head{grid-column:1/10}
-.about__body{grid-column:11/19;padding-top:46px}
-.about__body p{margin-bottom:36px}
+.about__body{grid-column:12/20;padding-top:10px}
+.about__btns{display:flex;flex-wrap:wrap;gap:16px}
+.about__body p{margin-bottom:40px;max-width:570px}
 .about__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut);margin-top:clamp(60px,7vw,100px);padding-top:40px;border-top:1px solid var(--sable)}
 .about__list{font:600 clamp(19px,1.67vw,24px)/1.45 var(--title)}
 

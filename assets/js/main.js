@@ -116,26 +116,35 @@
     setTimeout(() => ScrollTrigger.refresh(), 600);
   }
 
-  /* ---------- hero : traînée d'images sous le curseur ---------- */
+  /* ---------- hero : une image qui suit le curseur (façon Nalu) ---------- */
   const hero = $(".hero[data-trail]");
   if (hero && fine && hasGSAP && !reduce) {
     const srcs = hero.dataset.trail.split(",");
     srcs.forEach(s => { const i = new Image(); i.src = s; });
-    let k = 0, lx = 0, ly = 0, z = 1;
+    let k = 0, cur = null, px = 0, py = 0, tx = 0, ty = 0, travelled = 0, lx = null, ly = null, idle;
+    const spawn = () => {
+      if (cur) { const old = cur; gsap.to(old.el, { opacity: 0, scale: 0.92, duration: 0.45, ease: "power2.out", onComplete: () => old.el.remove() }); }
+      const el = document.createElement("img");
+      el.src = srcs[k++ % srcs.length]; el.className = "trail"; el.alt = "";
+      hero.appendChild(el);
+      cur = { el, x: tx, y: ty };
+      gsap.fromTo(el, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" });
+    };
+    const hide = () => { if (!cur) return; const old = cur; cur = null; gsap.to(old.el, { opacity: 0, duration: 0.6, onComplete: () => old.el.remove() }); };
     hero.addEventListener("mousemove", e => {
       const r = hero.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      if (Math.hypot(x - lx, y - ly) < 110) return;
-      lx = x; ly = y;
-      const im = document.createElement("img");
-      im.src = srcs[k++ % srcs.length]; im.className = "trail"; im.alt = "";
-      im.style.zIndex = z++;
-      hero.appendChild(im);
-      const w = im.offsetWidth || 200, h = w * 0.75;
-      gsap.set(im, { x: x - w / 2, y: y - h / 2, rotation: gsap.utils.random(-8, 8), scale: 0.6, opacity: 0 });
-      gsap.timeline({ onComplete: () => im.remove() })
-        .to(im, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" })
-        .to(im, { opacity: 0, scale: 0.9, y: "+=30", duration: 0.7, ease: "power2.in" }, 0.7);
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if (lx !== null) travelled += Math.hypot(tx - lx, ty - ly);
+      lx = tx; ly = ty;
+      if (!cur || travelled > 260) { travelled = 0; spawn(); }
+      clearTimeout(idle); idle = setTimeout(hide, 900);
+    });
+    hero.addEventListener("mouseleave", () => { clearTimeout(idle); hide(); lx = null; });
+    gsap.ticker.add(() => {
+      if (!cur) return;
+      cur.x += (tx - cur.x) * 0.12; cur.y += (ty - cur.y) * 0.12;
+      const w = cur.el.offsetWidth, h = cur.el.offsetHeight;
+      cur.el.style.left = (cur.x - w / 2) + "px"; cur.el.style.top = (cur.y - h / 2) + "px";
     });
   }
 

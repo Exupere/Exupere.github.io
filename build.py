@@ -28,7 +28,7 @@ T = {
   "hero_btn": "Voir mes projets ↓", "scroll": "Faites défiler",
   "work_eb": "Portfolio", "work_t": "Mes projets",
   "filters": ["Tout", "Branding", "UX/UI"], "keep": "Continuez à défiler →", "view": "Voir",
-  "about_eb": "À propos", "about_t": "J’ai commencé par le code. Je suis resté pour le design.",
+  "about_eb": "À propos", "about_t": "J’ai commencé par le code puis j’ai viré en design graphique.",
   "about_p": "J’ai d’abord étudié le génie logiciel. Lors d’un projet de site web, je me suis chargé des maquettes pendant que mon équipe codait, et j’ai compris que c’était le côté créatif qui m’animait. Aujourd’hui, je termine un baccalauréat en design graphique à l’Université Laval et je crée des logos et des sites web en pige depuis trois ans. Comprendre le code m’aide à concevoir des interfaces réalistes, faciles à intégrer.",
   "cols": [("Expertises", ["Identité visuelle", "UX/UI design", "Motion design"]),
            ("Outils", ["Figma", "Illustrator · Photoshop", "InDesign"]),
@@ -57,7 +57,7 @@ T = {
   "hero_btn": "See my work ↓", "scroll": "Scroll",
   "work_eb": "Portfolio", "work_t": "My projects",
   "filters": ["All", "Branding", "UX/UI"], "keep": "Keep scrolling →", "view": "View",
-  "about_eb": "About", "about_t": "I started with code. I stayed for design.",
+  "about_eb": "About", "about_t": "I started out in code, then switched to graphic design.",
   "about_p": "I first studied software engineering. On a website project, I took charge of the mockups while my team wrote the code, and I realized the creative side was what drove me. Today I’m finishing a bachelor’s in graphic design at Université Laval, and I’ve been freelancing on logos and websites for three years. Understanding code helps me design realistic interfaces that are easy to build.",
   "cols": [("Expertise", ["Visual identity", "UX/UI design", "Motion design"]),
            ("Tools", ["Figma", "Illustrator · Photoshop", "InDesign"]),
@@ -305,7 +305,7 @@ def page_home(lang):
   <section class="about" id="a-propos">
     <div class="about__top">
       <div class="about__head"><p class="eyebrow" data-reveal>{t['about_eb']}</p><h2 class="display" data-split>{E(t['about_t'])}</h2></div>
-      <div class="about__body"><p data-reveal>{E(t['about_p'])}</p><div data-reveal>{btn(t['cv'], r + CV, 'outline', ' download')}</div></div>
+      <div class="about__body"><p data-reveal>{E(t['about_p'])}</p><div class="about__btns" data-reveal>{btn(t['cv'], r + CV, 'outline', ' download')}{btn(t['cta'], '#contact', 'primary', ' data-to-contact')}</div></div>
     </div>
     <div class="about__cols">{cols}</div>
   </section>
